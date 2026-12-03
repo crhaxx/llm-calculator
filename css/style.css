@@ -217,3 +217,38 @@ th {
   color: #10171e;
   font-weight: 700;
 }
+
+#obal.stranka-siroka {
+  max-width: 980px;
+}
+
+.tabulka-obal {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table.srovnani {
+  margin-top: 0;
+  min-width: 680px;
+}
+
+table.srovnani th,
+table.srovnani td {
+  vertical-align: top;
+}
+
+table.srovnani th,
+table.srovnani td:not(:last-child) {
+  white-space: nowrap;
+}
+
+table.srovnani thead th {
+  background-color: #e7edf2;
+}
+
+table.srovnani td.hladina {
+  font-weight: 700;
+  color: #10171e;
+  background-color: #f7f9fb;
+  white-space: nowrap;
+}

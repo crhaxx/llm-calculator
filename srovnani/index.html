@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Srovnávání modelů – LLM Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav-vnitr">
+        <a class="znacka" href="/">LLM Calculator</a>
+        <ul>
+          <li><a href="/">Úvod</a></li>
+          <li><a class="aktivni" href="/srovnani">Srovnávání modelů</a></li>
+          <li><a href="/analyzator">Analyzátor promptu</a></li>
+          <li><a href="/metodika">Metodika a kontakt</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="obal" class="stranka-siroka">
+      <header>
+        <h1>Srovnávání modelů</h1>
+        <p>
+          Osm modelů podle rychlosti, ceny a vhodnosti. Kdy stačí levný model a
+          kdy už se vyplatí dražší.
+        </p>
+      </header>
+
+      <main>
+        <h2>Přehled</h2>
+        <p>
+          Hladina v tabulce je orientační cena za běžné použití. Nízká hladina
+          stačí na krátký a jasný úkol. Střední bere delší text, kód a dokument.
+          Vysoká je na porovnání, přesnost a nejdelší zadání.
+        </p>
+
+        <div class="tabulka-obal">
+          <table class="srovnani">
+            <thead>
+              <tr>
+                <th rowspan="2">Hladina</th>
+                <th rowspan="2">Model</th>
+                <th rowspan="2">Firma</th>
+                <th colspan="2">Rychlost a použití</th>
+              </tr>
+              <tr>
+                <th>Rychlost</th>
+                <th>Hodí se na</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hladina" rowspan="3">Nízká</td>
+                <td>Claude Haiku 5.5</td>
+                <td>Anthropic</td>
+                <td>velmi rychlý</td>
+                <td>překlad, pravopis, jedna otázka</td>
+              </tr>
+              <tr>
+                <td>GPT-6 Luna</td>
+                <td>OpenAI</td>
+                <td>velmi rychlý</td>
+                <td>hodně drobných úkolů najednou</td>
+              </tr>
+              <tr>
+                <td>Gemini 3.8 Flash</td>
+                <td>Google</td>
+                <td>rychlý</td>
+                <td>krátké shrnutí, jednoduchý obrázek</td>
+              </tr>
+              <tr>
+                <td class="hladina" rowspan="3">Střední</td>
+                <td>GPT-6.2 Sol</td>
+                <td>OpenAI</td>
+                <td>rychlý</td>
+                <td>běžné psaní, delší odstavec</td>
+              </tr>
+              <tr>
+                <td>Grok 4.7</td>
+                <td>xAI</td>
+                <td>střední</td>
+                <td>kód a technické zadání</td>
+              </tr>
+              <tr>
+                <td>Llama 4 Maverick</td>
+                <td>Meta</td>
+                <td>střední</td>
+                <td>delší dokument, snímek obrazovky</td>
+              </tr>
+              <tr>
+                <td class="hladina" rowspan="2">Vysoká</td>
+                <td>Claude Opus 5.5</td>
+                <td>Anthropic</td>
+                <td>pomalejší</td>
+                <td>analýza, porovnání, důraz na přesnost</td>
+              </tr>
+              <tr>
+                <td>Claude Fable 5.2</td>
+                <td>Anthropic</td>
+                <td>nejpomalejší</td>
+                <td>nejdelší zadání s mnoha kroky</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Kdy který model</h2>
+
+        <h3>Claude Haiku 5.5</h3>
+        <p>
+          Krátká a jasná věc. Překlad jedné věty, oprava pravopisu nebo odpověď
+          na jednu otázku. Není tam víc kroků a výsledek nemusí být tabulka.
+          Nejlevnější model od Anthropic, na delší úkol nestačí.
+        </p>
+
+        <h3>GPT-6 Luna</h3>
+        <p>
+          Stejná cenová hladina jako Haiku, ale od OpenAI. Hodí se, když je
+          drobností hodně: roztřídit zprávy, vytáhnout jeden údaj, odpovědět
+          jednou větou.
+        </p>
+
+        <h3>Gemini 3.8 Flash</h3>
+        <p>
+          Levný model od Googlu. Krátké shrnutí, jednoduchý obrázek, nebo série
+          podobných drobných úkolů. Na porovnání nabídek a přesný výpočet už je
+          slabý.
+        </p>
+
+        <h3>GPT-6.2 Sol</h3>
+        <p>
+          Běžné psaní a převyprávění odstavce, když už je textu víc, ale pořád
+          jde o jeden srozumitelný úkol. Výkonnější než Luna, pořád za rozumnou
+          cenu. Taky od OpenAI.
+        </p>
+
+        <h3>Grok 4.7</h3>
+        <p>
+          Programování, hledání chyby v kódu a technický postup. Na čistě
+          textovou drobnost je zbytečně silný, na kód se hodí líp než levné
+          textové modely.
+        </p>
+
+        <h3>Llama 4 Maverick</h3>
+        <p>
+          Delší dokument nebo snímek obrazovky, když už nestačí levný Gemini.
+          Otevřený model od Mety, dá se pouštět vlastními silami a provoz vyjde
+          levněji než u špičkových uzavřených modelů.
+        </p>
+
+        <h3>Claude Opus 5.5</h3>
+        <p>
+          Když má model porovnat, spočítat, rozhodnout nebo si dát pozor na
+          přesnost. Třeba tři nabídky, delší text, nebo úkol, kde záleží na
+          tom, aby si nic nevymyslel. Model od Anthropic, dražší než běžná
+          práce.
+        </p>
+
+        <h3>Claude Fable 5.2</h3>
+        <p>
+          Nejdelší zadání s mnoha kroky, velkým kontextem a důrazem na přesnost.
+          Nejdražší model v tomhle výběru, taky od Anthropic. Na krátkou otázku
+          se nehodí.
+        </p>
+
+        <h2>Jak zadání upravit</h2>
+        <ol>
+          <li>Napiš, co má být na konci. Věta, seznam, nebo tabulka.</li>
+          <li>Doplň omezení: jazyk, délka, co do výstupu nepatří.</li>
+          <li>Když je kroků víc, očísluj je. Model je pak bere po pořadí.</li>
+          <li>U strukturovaného výstupu přidej krátký příklad.</li>
+          <li>
+            U faktů napiš, ať oddělí jisté věci od těch, kde si není jistý.
+          </li>
+        </ol>
+
+        <h2>Znaky náročného promptu</h2>
+        <ul>
+          <li>Dlouhý text nebo hodně podkladů najednou.</li>
+          <li>Více kroků, které na sobě závisí.</li>
+          <li>Důraz na přesnost, zdroje nebo kontrolu chyb.</li>
+          <li>Pevný tvar výstupu: tabulka, JSON, dané sloupce.</li>
+          <li>Kód, obrázek, nebo víc druhů vstupu v jednom zadání.</li>
+        </ul>
+      </main>
+
+      <footer>
+        <p>
+          LLM Calculator, experimentální nástroj.
+          <br />
+          <a href="https://nikolacrhak.cz">nikolacrhak.cz</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="../scripts/script.js"></script>
+  </body>
+</html>
