@@ -358,6 +358,52 @@ table.srovnani tr.konec-skupiny td {
   border-bottom-color: #c9ced6;
 }
 
+/* sociální sítě */
+.socialni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.socialni-odkaz {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #e3e6ea;
+  border-radius: 8px;
+  color: #1f2328;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.socialni-odkaz:hover {
+  background-color: #f1f3f5;
+  border-color: #c9ced6;
+}
+
+.socialni-ikona {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.socialni-paticka {
+  margin-top: 12px;
+}
+
+.socialni-paticka .socialni-odkaz {
+  padding: 8px;
+  color: #59636e;
+}
+
+.socialni-paticka .socialni-odkaz:hover {
+  color: #2457d6;
+}
+
 /* patička */
 footer {
   margin-top: auto;
