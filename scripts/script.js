@@ -319,9 +319,85 @@
     document.getElementById("vysledek").className = "vysledek skryty";
   }
 
+  function doplnPocetPodkladu() {
+    var pole = document.getElementById("pocet-podkladu");
+    var napoveda = document.getElementById("doplnit-podklady");
+    var odpoved = prompt(
+      "Kolik podkladů / souborů máte? (0–50)",
+      pole.value || "0"
+    );
+
+    if (odpoved === null) {
+      return;
+    }
+
+    var pocet = Number(odpoved);
+    if (isNaN(pocet) || pocet < 0) {
+      pocet = 0;
+    }
+    if (pocet > 50) {
+      pocet = 50;
+    }
+
+    pole.value = String(pocet);
+
+    if (napoveda) {
+      napoveda.textContent = "Počet podkladů doplněn přes prompt.";
+      napoveda.onmouseover = null;
+    }
+  }
+
+  function inicializujMenu() {
+    var navigace = document.querySelector("nav");
+    var tlacitko = document.querySelector(".hamburger");
+
+    if (!navigace || !tlacitko) {
+      return;
+    }
+
+    function zavriMenu() {
+      navigace.classList.remove("menu-otevrene");
+      tlacitko.setAttribute("aria-expanded", "false");
+      tlacitko.setAttribute("aria-label", "Otevřít menu");
+    }
+
+    function otevriMenu() {
+      navigace.classList.add("menu-otevrene");
+      tlacitko.setAttribute("aria-expanded", "true");
+      tlacitko.setAttribute("aria-label", "Zavřít menu");
+    }
+
+    tlacitko.addEventListener("click", function () {
+      if (navigace.classList.contains("menu-otevrene")) {
+        zavriMenu();
+      } else {
+        otevriMenu();
+      }
+    });
+
+    navigace.querySelectorAll("ul a").forEach(function (odkaz) {
+      odkaz.addEventListener("click", zavriMenu);
+    });
+
+    document.addEventListener("keydown", function (udalost) {
+      if (udalost.key === "Escape") {
+        zavriMenu();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 800) {
+        zavriMenu();
+      }
+    });
+  }
+
   function inicializuj() {
+    inicializujMenu();
+
     var formular = document.getElementById("formular-analyzy");
     var tlacitkoReset = document.getElementById("tlacitko-reset");
+    var doplnitPodklady = document.getElementById("doplnit-podklady");
 
     if (!formular) {
       return;
@@ -333,6 +409,10 @@
       tlacitkoReset.addEventListener("click", function () {
         window.setTimeout(resetujFormular, 0);
       });
+    }
+
+    if (doplnitPodklady) {
+      doplnitPodklady.onmouseover = doplnPocetPodkladu;
     }
   }
 

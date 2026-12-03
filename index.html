@@ -10,7 +10,18 @@
     <nav>
       <div class="nav-vnitr">
         <a class="znacka" href="/">LLM Calculator</a>
-        <ul>
+        <button
+          class="hamburger"
+          type="button"
+          aria-label="Otevřít menu"
+          aria-expanded="false"
+          aria-controls="hlavni-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul id="hlavni-menu">
           <li><a class="aktivni" href="/">Úvod</a></li>
           <li><a href="/srovnani">Srovnání</a></li>
           <li><a href="/funkcnost">Funkčnost</a></li>
@@ -110,6 +121,18 @@
             </p>
           </div>
         </div>
+
+        <section class="sekce-cta" aria-labelledby="cta-nadpis">
+          <h2 id="cta-nadpis">Vyzkoušejte analyzátor</h2>
+          <p>
+            Vložte prompt, doplňte typ úlohy a požadavky. Stránka spočítá skóre
+            složitosti a doporučí konkrétní model.
+          </p>
+          <p class="cta-tlacitka">
+            <a class="cta" href="/analyzator">Spustit analyzátor</a>
+            <a class="cta cta-vedlejsi" href="/funkcnost">Jak to funguje</a>
+          </p>
+        </section>
       </main>
 
       <footer>
