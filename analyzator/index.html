@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analyzátor promptu – LLM Calculator</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav-vnitr">
+        <a class="znacka" href="/">LLM Calculator</a>
+        <ul>
+          <li><a href="/">Úvod</a></li>
+          <li><a href="/srovnani">Srovnávání modelů</a></li>
+          <li>
+            <a class="aktivni" href="/analyzator">Analyzátor promptu</a>
+          </li>
+          <li><a href="/metodika">Metodika a kontakt</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="obal">
+      <header>
+        <h1>Analyzátor promptu</h1>
+        <p>
+          Vložte zadání, doplňte typ úkolu a požadavky. Stránka spočítá skóre
+          složitosti a doporučí konkrétní model.
+        </p>
+      </header>
+
+      <main>
+        <form id="formular-analyzy" action="#" method="get">
+          <div class="pole">
+            <label for="text-promptu">Text promptu</label>
+            <textarea
+              id="text-promptu"
+              name="text-promptu"
+              rows="7"
+              placeholder="Např. Porovnej tři nabídky, spočítej náklady a výsledek dej do tabulky."
+              required
+            ></textarea>
+          </div>
+
+          <fieldset class="pole">
+            <legend>Typ úlohy</legend>
+            <div class="volby">
+              <label>
+                <input type="radio" name="typ-ulohy" value="kratky" checked />
+                Krátký text / překlad
+              </label>
+              <label>
+                <input type="radio" name="typ-ulohy" value="psani" />
+                Běžné psaní
+              </label>
+              <label>
+                <input type="radio" name="typ-ulohy" value="kod" />
+                Kód / technika
+              </label>
+              <label>
+                <input type="radio" name="typ-ulohy" value="obrazek" />
+                Obrázek / dokument
+              </label>
+              <label>
+                <input type="radio" name="typ-ulohy" value="analyza" />
+                Analýza / porovnání
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="pole">
+            <legend>Doplňkové požadavky</legend>
+            <div class="volby">
+              <label>
+                <input type="checkbox" id="pozadavek-kroky" name="pozadavek" />
+                Více závislých kroků
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  id="pozadavek-struktura"
+                  name="pozadavek"
+                />
+                Strukturovaný výstup (tabulka, JSON)
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  id="pozadavek-presnost"
+                  name="pozadavek"
+                />
+                Důraz na přesnost
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  id="pozadavek-kontext"
+                  name="pozadavek"
+                />
+                Dlouhý kontext / hodně podkladů
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="pole pole-radek">
+            <div class="pole-cast">
+              <label for="pocet-podkladu">Počet podkladů / souborů</label>
+              <input
+                type="number"
+                id="pocet-podkladu"
+                name="pocet-podkladu"
+                min="0"
+                max="50"
+                value="0"
+              />
+            </div>
+            <div class="pole-cast">
+              <label for="poskytovatel">Tvůj poskytovatel</label>
+              <select id="poskytovatel" name="poskytovatel">
+                <option value="libovolny">Libovolný / nevím</option>
+                <option value="cursor">Cursor</option>
+                <option value="codex">Codex</option>
+                <option value="claude-code">Claude Code</option>
+                <option value="antigravity">Antigravity</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tlacitka">
+            <button type="submit" id="tlacitko-analyza">Spočítat doporučení</button>
+            <button type="reset" id="tlacitko-reset" class="tlacitko-vedlejsi">
+              Vymazat
+            </button>
+          </div>
+        </form>
+
+        <section id="vysledek" class="vysledek skryty" aria-live="polite">
+          <h2>Výsledek</h2>
+          <p>
+            Skóre složitosti:
+            <span id="skore-hodnota">0</span>
+            <span id="skore-uroven"></span>
+          </p>
+          <p>
+            Doporučený model:
+            <span id="doporuceny-model"></span>
+          </p>
+          <p id="doporucena-firma"></p>
+          <p id="duvod-doporuceni"></p>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          LLM Calculator, experimentální nástroj.
+          <br />
+          <a href="https://nikolacrhak.cz">nikolacrhak.cz</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="../scripts/script.js"></script>
+  </body>
+</html>
