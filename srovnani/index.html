@@ -4,12 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Srovnávání modelů – LLM Calculator</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="../css/style.css" />
   </head>
   <body>
@@ -44,12 +38,18 @@
 
         <div class="tabulka-obal">
           <table class="srovnani">
+            <colgroup>
+              <col class="sloupec-hladina" />
+              <col class="sloupec-model" />
+              <col class="sloupec-firma" />
+              <col class="sloupec-rychlost" />
+              <col class="sloupec-pouziti" />
+            </colgroup>
             <thead>
               <tr>
                 <th rowspan="2">Hladina</th>
                 <th rowspan="2">Model</th>
                 <th rowspan="2">Firma</th>
-                <th colspan="2">Rychlost a použití</th>
               </tr>
               <tr>
                 <th>Rychlost</th>
@@ -59,54 +59,54 @@
             <tbody>
               <tr>
                 <td class="hladina" rowspan="3">Nízká</td>
-                <td>Claude Haiku 5.5</td>
+                <td class="model">Claude Haiku 5.5</td>
                 <td>Anthropic</td>
                 <td>velmi rychlý</td>
-                <td>překlad, pravopis, jedna otázka</td>
+                <td class="pouziti">překlad, pravopis, jedna otázka</td>
               </tr>
               <tr>
-                <td>GPT-6 Luna</td>
+                <td class="model">GPT-6 Luna</td>
                 <td>OpenAI</td>
                 <td>velmi rychlý</td>
-                <td>hodně drobných úkolů najednou</td>
+                <td class="pouziti">hodně drobných úkolů najednou</td>
               </tr>
-              <tr>
-                <td>Gemini 3.8 Flash</td>
+              <tr class="konec-skupiny">
+                <td class="model">Gemini 3.8 Flash</td>
                 <td>Google</td>
                 <td>rychlý</td>
-                <td>krátké shrnutí, jednoduchý obrázek</td>
+                <td class="pouziti">krátké shrnutí, jednoduchý obrázek</td>
               </tr>
               <tr>
                 <td class="hladina" rowspan="3">Střední</td>
-                <td>GPT-6.2 Sol</td>
+                <td class="model">GPT-6.2 Sol</td>
                 <td>OpenAI</td>
                 <td>rychlý</td>
-                <td>běžné psaní, delší odstavec</td>
+                <td class="pouziti">běžné psaní, delší odstavec</td>
               </tr>
               <tr>
-                <td>Grok 4.7</td>
+                <td class="model">Grok 4.7</td>
                 <td>xAI</td>
                 <td>střední</td>
-                <td>kód a technické zadání</td>
+                <td class="pouziti">kód a technické zadání</td>
               </tr>
-              <tr>
-                <td>Llama 4 Maverick</td>
+              <tr class="konec-skupiny">
+                <td class="model">Llama 4 Maverick</td>
                 <td>Meta</td>
                 <td>střední</td>
-                <td>delší dokument, snímek obrazovky</td>
+                <td class="pouziti">delší dokument, snímek obrazovky</td>
               </tr>
               <tr>
                 <td class="hladina" rowspan="2">Vysoká</td>
-                <td>Claude Opus 5.5</td>
+                <td class="model">Claude Opus 5.5</td>
                 <td>Anthropic</td>
                 <td>pomalejší</td>
-                <td>analýza, porovnání, důraz na přesnost</td>
+                <td class="pouziti">analýza, porovnání, důraz na přesnost</td>
               </tr>
               <tr>
-                <td>Claude Fable 5.2</td>
+                <td class="model">Claude Fable 5.2</td>
                 <td>Anthropic</td>
                 <td>nejpomalejší</td>
-                <td>nejdelší zadání s mnoha kroky</td>
+                <td class="pouziti">nejdelší zadání s mnoha kroky</td>
               </tr>
             </tbody>
           </table>
@@ -159,9 +159,8 @@
         <h3>Claude Opus 5.5</h3>
         <p>
           Když má model porovnat, spočítat, rozhodnout nebo si dát pozor na
-          přesnost. Třeba tři nabídky, delší text, nebo úkol, kde záleží na
-          tom, aby si nic nevymyslel. Model od Anthropic, dražší než běžná
-          práce.
+          přesnost. Třeba tři nabídky, delší text, nebo úkol, kde záleží na tom,
+          aby si nic nevymyslel. Model od Anthropic, dražší než běžná práce.
         </p>
 
         <h3>Claude Fable 5.2</h3>
