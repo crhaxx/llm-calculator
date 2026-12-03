@@ -377,6 +377,11 @@ footer p {
   text-align: center;
 }
 
+/* patička nemá brát volné místo — to patří .chyba-stred kvůli svislému centrování */
+.stranka-chyba footer {
+  margin-top: 0;
+}
+
 .chyba-stred {
   flex: 1;
   display: flex;
